@@ -104,8 +104,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       ══════════════════════════════════════ */}
       <nav className={`lp-nav${scrolled ? ' lp-nav-scrolled' : ''}`}>
         <div className="lp-logo" onClick={() => scrollTo('hero')} style={{ cursor: 'pointer' }}>
-          <div className="lp-logo-icon"><Bot size={20} color="#fff" /></div>
-          <span className="lp-logo-text">Sales<span className="gradient-text">Mind</span></span>
+          <img
+            src="logo.png"
+            alt="SalesMind CRM"
+            style={{ height: '44px', width: 'auto', objectFit: 'contain' }}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.display = 'none';
+              (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+            }}
+          />
+          <div style={{ display: 'none', alignItems: 'center', gap: '10px' }}>
+            <div className="lp-logo-icon"><Bot size={20} color="#fff" /></div>
+            <span className="lp-logo-text">Sales<span className="gradient-text">Mind</span></span>
+          </div>
         </div>
 
         <div className="lp-nav-links">
@@ -553,8 +564,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         <div className="lp-container lp-footer-inner">
           <div className="lp-footer-brand">
             <div className="lp-logo">
-              <div className="lp-logo-icon"><Bot size={18} color="#fff" /></div>
-              <span className="lp-logo-text">Sales<span style={{ color: 'var(--accent)' }}>Mind</span></span>
+              <img
+                src="logo.png"
+                alt="SalesMind CRM"
+                style={{ height: '36px', width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+                }}
+              />
+              <div style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
+                <div className="lp-logo-icon"><Bot size={18} color="#fff" /></div>
+                <span className="lp-logo-text">Sales<span style={{ color: 'var(--accent)' }}>Mind</span></span>
+              </div>
             </div>
             <span className="lp-footer-copy">© 2026 SalesMind. Todos os direitos reservados.</span>
           </div>

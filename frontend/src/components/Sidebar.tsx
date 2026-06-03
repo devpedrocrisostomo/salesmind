@@ -51,31 +51,40 @@ export const Sidebar: React.FC = () => {
     }}>
       {/* Brand Header */}
       <div style={{
-        padding: '24px',
+        padding: '16px 24px',
         display: 'flex',
         alignItems: 'center',
         gap: '12px',
         borderBottom: '1px solid var(--border)',
       }}>
-        <div style={{
-          background: 'var(--accent-gradient)',
-          width: '36px',
-          height: '36px',
-          borderRadius: '10px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 4px 12px var(--accent-glow)',
-        }}>
-          <Sparkles size={20} color="#fff" />
-        </div>
-        <div>
-          <h1 style={{ fontSize: '1.25rem', fontWeight: 700, letterSpacing: '-0.5px' }}>
-            Sales<span style={{ color: 'var(--accent)' }}>Mind</span>
-          </h1>
-          <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>
-            {user?.role === 'ADMIN' ? 'Painel de Controle' : 'WhatsApp SaaS'}
-          </span>
+        <img
+          src="logo.png"
+          alt="SalesMind CRM"
+          style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = 'none';
+            (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+          }}
+        />
+        {/* Fallback when image not found */}
+        <div style={{ display: 'none', alignItems: 'center', gap: '10px' }}>
+          <div style={{
+            background: 'var(--accent-gradient)',
+            width: '36px', height: '36px',
+            borderRadius: '10px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 4px 12px var(--accent-glow)',
+          }}>
+            <Sparkles size={20} color="#fff" />
+          </div>
+          <div>
+            <h1 style={{ fontSize: '1.25rem', fontWeight: 700, letterSpacing: '-0.5px' }}>
+              Sales<span style={{ color: 'var(--accent)' }}>Mind</span>
+            </h1>
+            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>
+              {user?.role === 'ADMIN' ? 'Painel de Controle' : 'WhatsApp SaaS'}
+            </span>
+          </div>
         </div>
       </div>
 
