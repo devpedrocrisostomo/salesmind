@@ -60,7 +60,13 @@ export const Sidebar: React.FC = () => {
         <img
           src="logo.png"
           alt="SalesMind CRM"
-          style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+          style={{
+            height: '52px',
+            width: 'auto',
+            objectFit: 'contain',
+            mixBlendMode: 'screen',
+            filter: 'brightness(1.1) contrast(1.1)',
+          }}
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).style.display = 'none';
             (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
