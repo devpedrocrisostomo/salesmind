@@ -1,4 +1,10 @@
-# SalesMind 🧠 - WhatsApp AI Agent SaaS & CRM
+# SalesMind
+
+[![CI](https://github.com/devpedrocrisostomo/salesmind/actions/workflows/ci.yml/badge.svg)](https://github.com/devpedrocrisostomo/salesmind/actions/workflows/ci.yml)
+
+**[Ver demonstração](https://devpedrocrisostomo.github.io/salesmind/)**
+
+> **Estado do projeto:** protótipo. A demonstração publicada roda só o frontend, com dados fictícios em memória. O backend tem a API e o banco modelados, mas ainda não está ligado ao frontend.
 
 O **SalesMind** (antigo FollowAI) é uma plataforma SaaS premium para atendimento inteligente no WhatsApp, automações de chat e CRM de vendas orientado a agentes de Inteligência Artificial. A plataforma permite que empresas conectem o WhatsApp a agentes de IA especializados (Prospector, Consultor e Analista) treinados com a base de conhecimento específica do negócio para atuar no funil de vendas e qualificação de leads 24/7.
 
@@ -25,9 +31,9 @@ O **SalesMind** (antigo FollowAI) é uma plataforma SaaS premium para atendiment
 * **Ícones:** Lucide-React.
 * **Estilização:** Vanilla CSS moderno com variáveis customizáveis, animações personalizadas e breakpoints responsivos.
 
-### Backend (Pronto para Integração)
+### Backend (em desenvolvimento)
 * **Core:** Node.js, Express, TypeScript.
-* **Banco de Dados & ORM:** PostgreSQL com Prisma ORM (12 tabelas relacionais estruturadas).
+* **Banco de Dados & ORM:** PostgreSQL com Prisma ORM (14 modelos relacionais).
 * **Autenticação:** JWT com Refresh Tokens e hash de senhas via Bcrypt.
 * **Logs & Segurança:** Winston Logger, Helmet, Express Rate Limit, CORS.
 * **Integrações de API:** OpenAI SDK, Evolution API (WhatsApp) e Meta Cloud API.
@@ -75,7 +81,7 @@ npm install
 npm run dev
 ```
 
-O frontend estará disponível em: **[http://localhost:5173/](http://localhost:5173/)** (ou portar subsequentes como `5174` se a porta estiver ocupada).
+O frontend estará disponível em: **[http://localhost:5173/](http://localhost:5173/)** (ou na porta seguinte, como `5174`, se ela estiver ocupada).
 
 ### 2. Backend (Desenvolvimento futuro)
 
@@ -120,4 +126,4 @@ Para facilitar a navegação do protótipo no frontend, as seguintes contas est�
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para obter mais informações.
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
