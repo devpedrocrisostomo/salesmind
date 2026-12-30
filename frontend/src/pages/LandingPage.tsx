@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Bot, MessageSquare, Zap, Users, ArrowRight, Heart, Menu, X,
-  CheckCircle, TrendingUp, Clock, Target, Brain, BarChart3,
-  ChevronDown, Star, Play, Shield, Cpu,
+  Bot, MessageSquare, Zap, ArrowRight, Heart, Menu, X,
+  CheckCircle, TrendingUp, Target, Brain, BarChart3,
+  ChevronDown, Play, Shield, Cpu,
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -20,7 +20,6 @@ const AGENTS = [
     name: 'Agente Prospector',
     role: 'Captação de Leads',
     desc: 'Identifica oportunidades na sua base de contatos, reativa leads inativos e inicia conversas personalizadas no momento certo — 24h por dia, sem descanso.',
-    metrics: [{ label: 'Leads reativados/mês', value: '+340%' }],
     tags: ['Prospecção Ativa', 'Follow-up Automático', 'Segmentação Inteligente'],
   },
   {
@@ -30,7 +29,6 @@ const AGENTS = [
     name: 'Agente Consultor',
     role: 'Qualificação & Atendimento',
     desc: 'Responde dúvidas, qualifica o cliente com perguntas estratégicas e transiciona para o humano no momento ideal. Treinado com o conhecimento da sua empresa.',
-    metrics: [{ label: 'Tempo de resposta', value: '< 3s' }],
     tags: ['Base de Conhecimento', 'Handoff Inteligente', 'Multi-idioma'],
   },
   {
@@ -40,33 +38,7 @@ const AGENTS = [
     name: 'Agente Analista',
     role: 'Métricas & Inteligência',
     desc: 'Monitora cada interação, gera relatórios de conversão, aponta gargalos no funil e sugere melhorias baseadas em dados reais do seu negócio.',
-    metrics: [{ label: 'Aumento em conversão', value: '+180%' }],
     tags: ['Dashboard em Tempo Real', 'ROI por Agente', 'Relatórios Automáticos'],
-  },
-];
-
-/* ── testimonials ────────────────────────────────── */
-const TESTIMONIALS = [
-  {
-    name: 'Fernanda Carvalho',
-    role: 'Diretora Comercial',
-    company: 'MedClin Saúde',
-    text: 'Em 30 dias aumentamos o agendamento de consultas em 220%. O agente consultor é impressionante — os pacientes nem percebem que é IA.',
-    stars: 5,
-  },
-  {
-    name: 'Rafael Moura',
-    role: 'CEO',
-    company: 'Advocacia Moura & Silva',
-    text: 'Conseguimos triplicar a captação de clientes sem contratar mais ninguém. A IA qualifica melhor que muitos atendentes humanos.',
-    stars: 5,
-  },
-  {
-    name: 'Beatriz Alves',
-    role: 'Gestora de Vendas',
-    company: 'ConstruFlex',
-    text: 'O follow-up automático recuperou contratos que achávamos perdidos. ROI acima de 800% no primeiro mês.',
-    stars: 5,
   },
 ];
 
@@ -160,7 +132,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
         <div className="lp-hero-inner">
           <div className="lp-badge animate-fade-in">
-            <Cpu size={12} /> Powered by GPT-4o & Claude 3.5
+            <Cpu size={12} /> Projeto de portfólio · dados e planos fictícios
           </div>
 
           <h1 className="lp-hero-h1 animate-fade-in">
@@ -182,24 +154,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </button>
           </div>
 
-          <div className="lp-hero-social animate-fade-in">
-            <div className="lp-avatar-stack">
-              {['FC', 'RM', 'BA', 'JP'].map((i, n) => (
-                <div key={n} className="lp-avatar" style={{ zIndex: 4 - n, left: `${n * 24}px` }}>{i}</div>
-              ))}
-            </div>
-            <div className="lp-hero-social-text">
-              <div className="lp-stars">{'★'.repeat(5)}</div>
-              <span><strong>+2.000 empresas</strong> já escalam com a SalesMind</span>
-            </div>
-          </div>
-
-          {/* Floating metrics */}
-          <div className="lp-floating-metrics">
-            <FloatCard value="+340%" label="Leads reativados" color="#7c3aed" />
-            <FloatCard value="24/7" label="Disponibilidade" color="#06b6d4" />
-            <FloatCard value="+180%" label="Conversão" color="#10b981" />
-          </div>
         </div>
 
         <div className="lp-scroll-hint" onClick={() => scrollTo('agents')}>
@@ -212,7 +166,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       ══════════════════════════════════════ */}
       <div className="lp-logos-bar">
         <div className="lp-logos-inner">
-          <span className="lp-logos-label">Integrado com as principais plataformas</span>
+          <span className="lp-logos-label">Integrações previstas no projeto</span>
           <div className="lp-logos-list">
             {['WhatsApp Business API', 'OpenAI GPT-4o', 'Claude 3.5', 'Evolution API', 'Webhooks'].map((l, i) => (
               <div key={i} className="lp-logo-pill">{l}</div>
@@ -268,12 +222,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
             <div className="lp-agent-card-right">
               <p className="lp-agent-desc">{agent.desc}</p>
-
-              <div className="lp-agent-metric" style={{ background: `${agent.color}10`, borderColor: `${agent.color}30` }}>
-                <TrendingUp size={16} color={agent.color} />
-                <span style={{ color: agent.color, fontWeight: 800, fontSize: '1.4rem' }}>{agent.metrics[0].value}</span>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>{agent.metrics[0].label}</span>
-              </div>
 
               <div className="lp-agent-tags">
                 {agent.tags.map((t, i) => (
@@ -333,60 +281,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* ═══════════════════════════════════════
-          RESULTS / METRICS STRIP
-      ══════════════════════════════════════ */}
-      <div className="lp-results-strip">
-        <div className="lp-container lp-results-inner">
-          {[
-            { value: '2.847', suffix: '+', label: 'Empresas Ativas', icon: Users },
-            { value: '12', suffix: 'M+', label: 'Mensagens Processadas', icon: MessageSquare },
-            { value: '98', suffix: '%', label: 'Satisfação dos Clientes', icon: Star },
-            { value: '4.2', suffix: 'x', label: 'ROI Médio em 60 dias', icon: TrendingUp },
-          ].map((m, i) => (
-            <div key={i} className="lp-result-item">
-              <m.icon size={20} color="var(--accent)" style={{ marginBottom: '8px' }} />
-              <div className="lp-result-value">
-                {m.value}<span className="lp-result-suffix">{m.suffix}</span>
-              </div>
-              <div className="lp-result-label">{m.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════
-          TESTIMONIALS
-      ══════════════════════════════════════ */}
-      <section className="lp-testimonials-section">
-        <div className="lp-container">
-          <div className="lp-section-header">
-            <div className="lp-badge"><Star size={12} /> Cases Reais</div>
-            <h2 className="lp-section-title" style={{ marginTop: '16px' }}>
-              Empresas que já <span className="gradient-text">transformaram</span> seus resultados
-            </h2>
-          </div>
-
-          <div className="lp-testimonials-grid">
-            {TESTIMONIALS.map((t, i) => (
-              <div key={i} className="lp-testimonial glass">
-                <div className="lp-testimonial-stars">{'★'.repeat(t.stars)}</div>
-                <p className="lp-testimonial-text">"{t.text}"</p>
-                <div className="lp-testimonial-author">
-                  <div className="lp-testimonial-avatar">
-                    {t.name.split(' ').map(n => n[0]).join('')}
-                  </div>
-                  <div>
-                    <p className="lp-testimonial-name">{t.name}</p>
-                    <p className="lp-testimonial-role">{t.role} · {t.company}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════
           PRICING
       ══════════════════════════════════════ */}
       <section id="pricing" className="lp-pricing-section">
@@ -423,14 +317,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 price: 'Sob consulta', period: '',
                 desc: 'Para operações de grande escala',
                 color: '#06b6d4',
-                features: ['Agentes ilimitados', 'Mensagens ilimitadas', 'API dedicada + Webhooks', 'Integrações personalizadas', 'SLA 99,9% garantido', 'CSM dedicado + Onboarding'],
+                features: ['Agentes ilimitados', 'Mensagens ilimitadas', 'API dedicada + Webhooks', 'Integrações personalizadas', 'CSM dedicado + Onboarding'],
                 cta: 'Falar com especialista',
                 popular: false,
               },
             ].map((plan, i) => (
               <div key={i} className={`lp-plan-card glass${plan.popular ? ' lp-plan-popular' : ''}`}
                 style={{ '--plan-color': plan.color } as React.CSSProperties}>
-                {plan.popular && <span className="lp-plan-badge">Mais escolhido 🔥</span>}
+                {plan.popular && <span className="lp-plan-badge">Plano intermediário</span>}
 
                 <div className="lp-plan-header">
                   <span className="lp-plan-emoji">{plan.emoji}</span>
@@ -474,56 +368,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       ══════════════════════════════════════ */}
       <section id="about" className="lp-about-section">
         <div className="lp-container">
-          <div className="lp-about-grid">
             <div className="lp-about-text">
               <div className="lp-badge" style={{ alignSelf: 'flex-start' }}>
                 <Brain size={12} /> Sobre a SalesMind
               </div>
               <h2 className="lp-section-title" style={{ textAlign: 'left', marginTop: '20px' }}>
-                Construída por quem entende de <span className="gradient-text">vendas e tecnologia</span>
+                Um protótipo de <span className="gradient-text">atendimento com IA</span>
               </h2>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginTop: '16px', fontSize: '0.95rem' }}>
-                A <strong style={{ color: '#fff' }}>SalesMind</strong> nasceu da frustração de ver equipes inteiras perdendo tempo com tarefas repetitivas enquanto oportunidades escapavam. Reunimos especialistas em IA, vendas e produto para criar a solução que toda empresa merece ter.
+                A <strong style={{ color: '#fff' }}>SalesMind</strong> é um projeto de portfólio de Pedro Crisóstomo. Ele mostra como uma empresa poderia atender pelo WhatsApp com agentes de IA e acompanhar os contatos em um CRM.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginTop: '12px', fontSize: '0.95rem' }}>
-                Nossa plataforma não é um chatbot. É uma equipe de agentes inteligentes, cada um treinado para uma função específica no seu funil, trabalhando de forma coordenada para gerar resultados reais e mensuráveis.
+                A demonstração roda só no navegador, com dados fictícios. A empresa, os planos e os preços desta página também são fictícios.
               </p>
-              <div className="lp-about-pillars">
-                {[
-                  { icon: Shield, title: 'LGPD Compliant', desc: 'Dados criptografados e em conformidade total.' },
-                  { icon: Zap, title: 'Setup em 24h', desc: 'Configuração guiada, sem necessidade de TI.' },
-                  { icon: Clock, title: 'Uptime 99,9%', desc: 'Infraestrutura robusta com SLA garantido.' },
-                ].map((p, i) => (
-                  <div key={i} className="lp-about-pillar glass">
-                    <p.icon size={18} color="var(--accent)" />
-                    <div>
-                      <p style={{ fontWeight: 700, fontSize: '0.88rem' }}>{p.title}</p>
-                      <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>{p.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
-
-            <div className="lp-about-visual">
-              {[
-                { label: 'Tempo médio de resposta', value: '< 2s', pct: 95, color: '#7c3aed' },
-                { label: 'Taxa de resolução autônoma', value: '87%', pct: 87, color: '#06b6d4' },
-                { label: 'Satisfação do cliente final', value: '98%', pct: 98, color: '#10b981' },
-                { label: 'Redução de custos de atendimento', value: '65%', pct: 65, color: '#f59e0b' },
-              ].map((bar, i) => (
-                <div key={i} className="lp-about-bar-item">
-                  <div className="lp-about-bar-header">
-                    <span className="lp-about-bar-label">{bar.label}</span>
-                    <span className="lp-about-bar-value" style={{ color: bar.color }}>{bar.value}</span>
-                  </div>
-                  <div className="lp-about-bar-track">
-                    <div className="lp-about-bar-fill" style={{ width: `${bar.pct}%`, background: bar.color }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -541,7 +399,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <span className="gradient-text">E você?</span>
           </h2>
           <p className="lp-cta-desc">
-            7 dias grátis. Sem cartão de crédito. Configuração guiada em menos de 24 horas.
+            Entre com uma das contas de teste e explore o painel.
           </p>
           <div className="lp-hero-actions">
             <button className="btn btn-primary lp-btn-xl" onClick={() => onNavigate('register')}>
@@ -552,7 +410,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </button>
           </div>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px' }}>
-            ✓ Cancele quando quiser &nbsp;·&nbsp; ✓ Suporte em português &nbsp;·&nbsp; ✓ LGPD Compliant
+            ✓ Cancele quando quiser &nbsp;·&nbsp; ✓ Suporte em português &nbsp;·&nbsp; ✓ Dados fictícios
           </p>
         </div>
       </section>
@@ -599,9 +457,3 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 };
 
 /* ── Float Card sub-component ─────────────────── */
-const FloatCard: React.FC<{ value: string; label: string; color: string }> = ({ value, label, color }) => (
-  <div className="lp-float-card glass">
-    <span className="lp-float-value" style={{ color }}>{value}</span>
-    <span className="lp-float-label">{label}</span>
-  </div>
-);

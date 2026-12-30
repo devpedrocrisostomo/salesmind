@@ -99,7 +99,7 @@ export const Dashboard: React.FC = () => {
       {/* Greeting */}
       <div className="animate-fade-in">
         <h2 style={{ fontSize: '1.5rem', fontWeight: 700 }}>
-          Bom dia, Ana! 👋
+          Bom dia! 👋
         </h2>
         <p style={{ color: 'var(--text-muted)', marginTop: '4px', fontSize: '0.95rem' }}>
           Aqui está o resumo de hoje para a <strong style={{ color: 'var(--text-secondary)' }}>Clínica do Coração</strong>.

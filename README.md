@@ -1,40 +1,40 @@
-# SalesMind 🧠 - WhatsApp AI Agent SaaS & CRM
+# SalesMind
 
-O **SalesMind** (antigo FollowAI) é uma plataforma SaaS premium para atendimento inteligente no WhatsApp, automações de chat e CRM de vendas orientado a agentes de Inteligência Artificial. A plataforma permite que empresas conectem o WhatsApp a agentes de IA especializados (Prospector, Consultor e Analista) treinados com a base de conhecimento específica do negócio para atuar no funil de vendas e qualificação de leads 24/7.
+[![CI](https://github.com/devpedrocrisostomo/salesmind/actions/workflows/ci.yml/badge.svg)](https://github.com/devpedrocrisostomo/salesmind/actions/workflows/ci.yml)
 
----
+**[Ver demonstração](https://devpedrocrisostomo.github.io/salesmind/)**
 
-## 🚀 Funcionalidades Principais
+> **Estado do projeto:** protótipo. A demonstração publicada roda só o frontend, com dados fictícios em memória. O backend tem a API e o banco modelados, mas ainda não está ligado ao frontend.
 
-* **Landing Page Premium:** Design responsivo, moderno e de alta fidelidade com efeitos de glassmorfismo, gradientes dinâmicos e showcase interativo dos agentes de IA.
-* **Telas de Acesso Dedicadas:**
-  * **Painel Administrativo Geral (SaaS):** Gestão consolidada de todas as empresas cadastradas, faturamento e logs de atividade global.
-  * **Painel do Dono da Empresa (Dashboard & Configurações):** Criação e customização de assistentes de IA, upload de documentos RAG para a base de conhecimento e regras de automação.
-  * **Painel do Atendente (Operador):** Chat em tempo real, acompanhamento do funil de vendas/leads e opção de assumir ou transferir chats da IA para atendimento humano.
-* **Chat em Tempo Real:** Interface interativa para envio de mensagens, desativação/ativação rápida da IA por conversa, gerenciamento de filas e finalização de atendimentos.
-* **CRM / Kanban de Leads:** Funil de leads visual dividido em colunas com pontuação de score de qualificação, anotações de progresso e atalho para ver conversas ativas.
-* **Módulo de Assistentes RAG:** Configuração do modelo LLM (GPT-4o, Claude 3.5, etc.), temperatura do comportamento, prompt do sistema e upload de múltiplos formatos de documentos (PDF, FAQ, Word, URL) convertidos em vetores (RAG).
-* **Módulo de Automações:** Interface para criação de gatilhos automáticos (ex: primeira mensagem, palavras-chave específicas, tempo de ausência) associados a ações automáticas.
+![Painel do SalesMind com conversas, leads e volume de mensagens](docs/painel.png)
 
----
+O SalesMind é um projeto de portfólio que simula o atendimento de uma empresa pelo WhatsApp com agentes de IA e CRM de vendas.
 
-## 🛠️ Stack Tecnológica
+## Funcionalidades
+
+- **Três perfis de acesso:** administrador geral, dono da empresa e atendente.
+- **Conversas:** troca de mensagens, com opção de pausar a IA e assumir o atendimento.
+- **CRM:** funil de leads em colunas, com pontuação e anotações.
+- **Assistentes de IA:** escolha do modelo, da temperatura, do prompt e dos documentos de apoio.
+- **Automações:** gatilhos por primeira mensagem, palavra-chave ou tempo sem resposta.
+
+Na demonstração, as respostas da IA e os números são simulados.
+
+## Stack Tecnológica
 
 ### Frontend
 * **Core:** React 19, TypeScript, Vite.
 * **Ícones:** Lucide-React.
-* **Estilização:** Vanilla CSS moderno com variáveis customizáveis, animações personalizadas e breakpoints responsivos.
+* **Estilização:** CSS puro, com variáveis e layout responsivo.
 
-### Backend (Pronto para Integração)
+### Backend (em desenvolvimento)
 * **Core:** Node.js, Express, TypeScript.
-* **Banco de Dados & ORM:** PostgreSQL com Prisma ORM (12 tabelas relacionais estruturadas).
+* **Banco de Dados & ORM:** PostgreSQL com Prisma ORM (14 modelos relacionais).
 * **Autenticação:** JWT com Refresh Tokens e hash de senhas via Bcrypt.
 * **Logs & Segurança:** Winston Logger, Helmet, Express Rate Limit, CORS.
 * **Integrações de API:** OpenAI SDK, Evolution API (WhatsApp) e Meta Cloud API.
 
----
-
-## 📂 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 ├── .github/          # Configurações CI/CD (GitHub Actions)
@@ -52,9 +52,7 @@ O **SalesMind** (antigo FollowAI) é uma plataforma SaaS premium para atendiment
 └── README.md         # Documentação do projeto
 ```
 
----
-
-## ⚙️ Instalação e Execução Local
+## Instalação e Execução Local
 
 ### Pré-requisitos
 * Node.js (v18 ou superior)
@@ -75,7 +73,7 @@ npm install
 npm run dev
 ```
 
-O frontend estará disponível em: **[http://localhost:5173/](http://localhost:5173/)** (ou portar subsequentes como `5174` se a porta estiver ocupada).
+O frontend estará disponível em: **[http://localhost:5173/](http://localhost:5173/)** (ou na porta seguinte, como `5174`, se ela estiver ocupada).
 
 ### 2. Backend (Desenvolvimento futuro)
 
@@ -104,9 +102,7 @@ npm run db:seed
 npm run dev
 ```
 
----
-
-## 🔐 Credenciais de Teste (Frontend)
+## Credenciais de Teste (Frontend)
 
 Para facilitar a navegação do protótipo no frontend, as seguintes contas estão mockadas e possuem botões de login rápido na tela de login:
 
@@ -116,8 +112,10 @@ Para facilitar a navegação do protótipo no frontend, as seguintes contas est�
 | **Dono de Empresa** | `owner@clinicacoracao.com.br` | `Demo@123456` | Painel Completo (Dashboard, Chat, CRM, Assistentes, Automações) |
 | **Atendente Operador** | `operator@clinicacoracao.com.br` | `Demo@123456` | Painel de Atendimento (Chat e CRM) |
 
----
+## Autor
 
-## 📄 Licença
+Pedro Crisóstomo · [LinkedIn](https://www.linkedin.com/in/pedro-cris%C3%B3stomo-190191326) · [GitHub](https://github.com/devpedrocrisostomo)
 
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para obter mais informações.
+## Licença
+
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
